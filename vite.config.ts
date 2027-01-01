@@ -100,7 +100,7 @@ export default defineConfig({
     },
   ],
   server: { port: 5188, strictPort: true },
-  preview: { port: 5188, strictPort: true },
+  preview: { host: '0.0.0.0', port: 1999, strictPort: true },
   build: {
     chunkSizeWarningLimit: 600,
     rollupOptions: {

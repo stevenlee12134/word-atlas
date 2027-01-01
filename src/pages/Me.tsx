@@ -143,7 +143,7 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
                 <input
                   type="number"
                   min={1}
-                  max={100}
+                  max={500}
                   inputMode="numeric"
                   aria-label="自定义每日新词数"
                   value={customDaily}
@@ -151,14 +151,14 @@ export function Me({ privateAvailable }: { privateAvailable: boolean }) {
                     const raw = e.target.value;
                     setCustomDaily(raw);
                     const n = parseInt(raw, 10);
-                    if (Number.isFinite(n) && n >= 1 && n <= 100) set({ dailyNew: n });
+                    if (Number.isFinite(n) && n >= 1 && n <= 500) set({ dailyNew: n });
                   }}
                   onBlur={() => {
                     const n = parseInt(customDaily, 10);
                     if (!Number.isFinite(n)) {
                       setCustomDaily(String(settings.dailyNew));
                     } else {
-                      const clamped = Math.max(1, Math.min(100, Math.round(n)));
+                      const clamped = Math.max(1, Math.min(500, Math.round(n)));
                       set({ dailyNew: clamped });
                       setCustomDaily(String(clamped));
                     }
